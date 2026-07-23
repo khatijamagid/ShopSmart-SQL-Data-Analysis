@@ -85,7 +85,7 @@ Below is a structured project containing questions based on the **ShopSmart** da
  9. **Order Details with Names:** Write a query that displays order_id, order_amount, and the matching customer_name for every order.
  10. **Customer Purchase Count:** Display each customer's name alongside the **total number of orders** they have placed (even if they have 0 orders).
  11. **Big Ticket Orders:** Identify any customer who placed an individual order **greater than $500.00**. Return their customer_name, order_id, and order_amount.
-## 🚀 Level 4: Business Logic & Data Manipulation
+## Level 4: Business Logic & Data Manipulation
 *Goal: Practice modifying data and writing real-world business queries.*
  12. **Restock Update:** The store received a new shipment! Write an UPDATE statement to add **15 units** to the Wireless Mouse inventory.
  13. **Customer Segmentation (CASE Statement):** Write a query that categorizes customers into tiers based on their total_spent:
