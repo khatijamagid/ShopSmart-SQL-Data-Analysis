@@ -93,3 +93,66 @@ Below is a structured project containing questions based on the **ShopSmart** da
    * 'Regular' if total_spent between 100 and 499.99
    * 'Inactive / Low Spender' if total_spent < 100
  14. **Churn Risk Detection:** Write a query to find customers who haven't bought anything in **over 60 days** BUT have a lifetime total_spent over **$100.00**. (These are high-value customers at risk of leaving!)
+
+Answers: 
+
+### 1. Active Stock Check
+**Question:** Write a query to list all products that currently have more than 0 units in stock.
+
+```sql
+SELECT * 
+FROM products
+WHERE units_in_stock > 0;
+```
+**Query Output:**
+
+| product_id | product_name | units_in_stock |
+| :--- | :--- | :--- |
+| 2 | Mechanical Keyboard | 7 |
+| 3 | USB-C Hub | 25 |
+
+### 3. Recent Buyers
+**Question:** Retrieve all customers who made a purchase within the last 30 days (`days_since_last_purchase`). Sort the results from most recent to least recent.
+```sql
+SELECT customer_name, days_since_last_purchase
+FROM customers
+WHERE days_since_last_purchase <= 30
+ORDER BY days_since_last_purchase ASC;
+```
+**Query Output:**
+
+| customer_name | days_since_last_purchase |
+| :--- | :--- |
+| Aaliyah Khan | 15 |
+
+
+### 4. Fast Shipping
+**Question:** List all orders that were shipped in 3 days or less.
+```sql
+SELECT order_id, customer_id, order_amount, shipping_days
+FROM orders
+WHERE shipping_days <= 3;
+```
+**Query Output:**
+
+| order_id | customer_id | order_amount | shipping_days |
+| :--- | :--- | :--- | :--- |
+| 101 | 1 | 1200.00 | 1 |
+| 102 | 2 | 450.00 | 3 |
+### 2. High Spenders
+**Question:** Find all customers who have spent a total of $200.00 or more.
+```sql
+SELECT customer_name, total_spent
+FROM customers
+WHERE total_spent >= 200.00;
+```
+**Query Output:**
+
+| customer_name | total_spent |
+| :--- | :--- |
+| Aaliyah Khan | 650.00 |
+| Liam Smith | 250.00 |
+
+
+
+
