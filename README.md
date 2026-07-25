@@ -84,12 +84,16 @@ Below is a structured project containing questions based on the **ShopSmart** da
  **Customer Spending Summary:** Calculate the **total amount spent on orders** grouped by each customer_id.
 
  **Inventory Warning:** Write a query to count how many total products in the catalog are currently **out of stock**.
+
+
 ## Level 3: Joins & Relational Analysis
+
 *Goal: Practice connecting customers and orders using INNER JOIN and LEFT JOIN.*
  
 **Order Details with Names:** Write a query that displays order_id, order_amount, and the matching customer_name for every order.
 
- **Customer Purchase Count:** Display each customer's name alongside the **total number of orders** they have placed (even if they have 0 orders).
+ **Customer Purchase Count:**
+ Display each customer's name alongside the **total number of orders** they have placed (even if they have 0 orders).
 
  **Big Ticket Orders:** Identify any customer who placed an individual order **greater than $500.00**. Return their customer_name, order_id, and order_amount.
 
@@ -104,6 +108,9 @@ Below is a structured project containing questions based on the **ShopSmart** da
    * 'Inactive / Low Spender' if total_spent < 100
 
  **Churn Risk Detection:** Write a query to find customers who haven't bought anything in **over 60 days** BUT have a lifetime total_spent over **$100.00**. (These are high-value customers at risk of leaving!)
+
+
+
 
 Answers: 
 
@@ -123,7 +130,10 @@ WHERE units_in_stock > 0;
 | 3 | USB-C Hub | 25 |
 
 ### Recent Buyers
-**Question:** Retrieve all customers who made a purchase within the last 30 days (`days_since_last_purchase`). Sort the results from most recent to least recent.
+
+**Question:** 
+
+Retrieve all customers who made a purchase within the last 30 days (`days_since_last_purchase`). Sort the results from most recent to least recent.
 ```sql
 SELECT customer_name, days_since_last_purchase
 FROM customers
@@ -139,7 +149,8 @@ ORDER BY days_since_last_purchase ASC;
 
 ### Fast Shipping
 
-**Question:** List all orders that were shipped in 3 days or less.
+**Question:**
+ List all orders that were shipped in 3 days or less.
 ```sql
 SELECT order_id, customer_id, order_amount, shipping_days
 FROM orders
