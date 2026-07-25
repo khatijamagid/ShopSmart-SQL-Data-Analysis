@@ -67,36 +67,47 @@ Below is a structured project containing questions based on the **ShopSmart** da
 ## Level 1: Basic Retrieval & Data Filtering
 *Goal: Get comfortable querying single tables and using standard WHERE and ORDER BY clauses.*
 
- 1. **Active Stock Check:** Write a query to list all products that currently have **more than 0 units** in stock.
+ **Active Stock Check:** Write a query to list all products that currently have **more than 0 units** in stock.
 
- 2. **High Spenders:** Find all customers who have spent a **total of $200.00 or more**.
+ **High Spenders:** Find all customers who have spent a **total of $200.00 or more**.
 
- 3. **Recent Buyers:** Retrieve all customers who made a purchase within the **last 30 days** (days_since_last_purchase). Sort the results from most recent to least recent.
+ **Recent Buyers:** Retrieve all customers who made a purchase within the **last 30 days** (days_since_last_purchase). Sort the results from most recent to least recent.
 
- 4. **Fast Shipping:** List all orders that were shipped in **3 days or less**.
+ **Fast Shipping:** List all orders that were shipped in **3 days or less**.
 ## Level 2: Aggregations & Summary Stats
 *Goal: Practice using aggregate functions like SUM(), AVG(), COUNT(), and GROUP BY.*
- 5. **Revenue Breakdown:** Write a query to calculate the **total revenue** generated across all orders in the orders table.
- 6. **Average Order Value:** What is the **average amount spent per order**?
- 7. **Customer Spending Summary:** Calculate the **total amount spent on orders** grouped by each customer_id.
- 8. **Inventory Warning:** Write a query to count how many total products in the catalog are currently **out of stock**.
+
+ **Revenue Breakdown:** Write a query to calculate the **total revenue** generated across all orders in the orders table.
+
+ **Average Order Value:** What is the **average amount spent per order**?
+ 
+ **Customer Spending Summary:** Calculate the **total amount spent on orders** grouped by each customer_id.
+
+ **Inventory Warning:** Write a query to count how many total products in the catalog are currently **out of stock**.
 ## Level 3: Joins & Relational Analysis
 *Goal: Practice connecting customers and orders using INNER JOIN and LEFT JOIN.*
- 9. **Order Details with Names:** Write a query that displays order_id, order_amount, and the matching customer_name for every order.
- 10. **Customer Purchase Count:** Display each customer's name alongside the **total number of orders** they have placed (even if they have 0 orders).
- 11. **Big Ticket Orders:** Identify any customer who placed an individual order **greater than $500.00**. Return their customer_name, order_id, and order_amount.
-## Level 4: Business Logic & Data Manipulation
+ 
+**Order Details with Names:** Write a query that displays order_id, order_amount, and the matching customer_name for every order.
+
+ **Customer Purchase Count:** Display each customer's name alongside the **total number of orders** they have placed (even if they have 0 orders).
+
+ **Big Ticket Orders:** Identify any customer who placed an individual order **greater than $500.00**. Return their customer_name, order_id, and order_amount.
+
+## Business Logic & Data Manipulation
 *Goal: Practice modifying data and writing real-world business queries.*
- 12. **Restock Update:** The store received a new shipment! Write an UPDATE statement to add **15 units** to the Wireless Mouse inventory.
- 13. **Customer Segmentation (CASE Statement):** Write a query that categorizes customers into tiers based on their total_spent:
+
+ **Restock Update:** The store received a new shipment! Write an UPDATE statement to add **15 units** to the Wireless Mouse inventory.
+
+ **Customer Segmentation (CASE Statement):** Write a query that categorizes customers into tiers based on their total_spent:
    * 'VIP' if total_spent \ge 500
    * 'Regular' if total_spent between 100 and 499.99
    * 'Inactive / Low Spender' if total_spent < 100
- 14. **Churn Risk Detection:** Write a query to find customers who haven't bought anything in **over 60 days** BUT have a lifetime total_spent over **$100.00**. (These are high-value customers at risk of leaving!)
+
+ **Churn Risk Detection:** Write a query to find customers who haven't bought anything in **over 60 days** BUT have a lifetime total_spent over **$100.00**. (These are high-value customers at risk of leaving!)
 
 Answers: 
 
-### 1. Active Stock Check
+### Active Stock Check
 **Question:** Write a query to list all products that currently have more than 0 units in stock.
 
 ```sql
@@ -111,7 +122,7 @@ WHERE units_in_stock > 0;
 | 2 | Mechanical Keyboard | 7 |
 | 3 | USB-C Hub | 25 |
 
-### 3. Recent Buyers
+### Recent Buyers
 **Question:** Retrieve all customers who made a purchase within the last 30 days (`days_since_last_purchase`). Sort the results from most recent to least recent.
 ```sql
 SELECT customer_name, days_since_last_purchase
@@ -127,6 +138,7 @@ ORDER BY days_since_last_purchase ASC;
 
 
 ### Fast Shipping
+
 **Question:** List all orders that were shipped in 3 days or less.
 ```sql
 SELECT order_id, customer_id, order_amount, shipping_days
