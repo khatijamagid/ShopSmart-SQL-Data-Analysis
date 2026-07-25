@@ -126,7 +126,7 @@ ORDER BY days_since_last_purchase ASC;
 | Aaliyah Khan | 15 |
 
 
-### 4. Fast Shipping
+### Fast Shipping
 **Question:** List all orders that were shipped in 3 days or less.
 ```sql
 SELECT order_id, customer_id, order_amount, shipping_days
@@ -140,6 +140,7 @@ WHERE shipping_days <= 3;
 | 101 | 1 | 1200.00 | 1 |
 | 102 | 2 | 450.00 | 3 |
 ### 2. High Spenders
+
 **Question:** Find all customers who have spent a total of $200.00 or more.
 ```sql
 SELECT customer_name, total_spent
